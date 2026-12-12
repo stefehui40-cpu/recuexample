@@ -49,8 +49,8 @@ export async function generatePdf(data) {
     for(let row=0;row<count;row++) for(let col=0;col<count;col++) if(qr.isDark(row,col)) page.drawRectangle({x:x+(col+4)*cell,y:842-top-(row+5)*cell,width:cell+.005,height:cell+.005,color:black});
   }
   for(const [dy,info,table] of [[0,205.5,261.5],[317,530,586]]) {
-    // Replace the raster title and the stray “Undefined” with one crisp heading.
-    page.drawRectangle({x:313,y:842-42-dy,width:71,height:33,color:rgb(1,1,1)});
+    // Mask only the raster title: keep “Undefined” and the full cut line visible.
+    page.drawRectangle({x:313,y:842-42-dy,width:71,height:dy?22:17,color:rgb(1,1,1)});
     page.drawText('REÇU',{x:316,y:842-39-dy,size:12.3,font:headingFont,color:black});
     // Move the complete number line down to clear the title's cedilla.
     page.drawRectangle({x:315,y:842-50-dy,width:12,height:9,color:rgb(1,1,1)});

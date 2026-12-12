@@ -9,11 +9,11 @@ async function loadAssets() {
   return assets;
 }
 export async function generatePdf(data) {
-  const {PDFDocument,rgb}=globalThis.PDFLib;
+  const {PDFDocument,StandardFonts,rgb}=globalThis.PDFLib;
   if(!PDFDocument||!globalThis.fontkit||!globalThis.qrcode) throw Error('Le générateur n’est pas chargé. Rechargez l’application avec une connexion.');
   const [background,fontBytes]=await loadAssets(), doc=await PDFDocument.create();
   doc.registerFontkit(globalThis.fontkit);
-  const font=await doc.embedFont(fontBytes,{subset:true}), image=await doc.embedPng(background),page=doc.addPage([595,842]);
+  const font=await doc.embedFont(fontBytes,{subset:true}),headingFont=await doc.embedFont(StandardFonts.HelveticaBold),image=await doc.embedPng(background),page=doc.addPage([595,842]);
   page.drawImage(image,{x:0,y:0,width:595,height:842});
   const black=rgb(0,0,0),slate=rgb(76/255,89/255,107/255);
   const metrics=globalThis.fontkit.create(fontBytes),numberCap=metrics.glyphForCodePoint(78).bbox;
@@ -49,8 +49,9 @@ export async function generatePdf(data) {
     for(let row=0;row<count;row++) for(let col=0;col<count;col++) if(qr.isDark(row,col)) page.drawRectangle({x:x+(col+4)*cell,y:842-top-(row+5)*cell,width:cell+.005,height:cell+.005,color:black});
   }
   for(const [dy,info,table] of [[0,205.5,261.5],[317,530,586]]) {
-    // Preserve the original heading pixels; add only the cedilla below its C.
-    page.drawText('¸',{x:335.9,y:802.95-dy,size:9.2,font,color:black});
+    // Replace the raster title and the stray “Undefined” with one crisp heading.
+    page.drawRectangle({x:313,y:842-42-dy,width:71,height:33,color:rgb(1,1,1)});
+    page.drawText('REÇU',{x:316,y:842-39-dy,size:12.3,font:headingFont,color:black});
     // Move the complete number line down to clear the title's cedilla.
     page.drawRectangle({x:315,y:842-50-dy,width:12,height:9,color:rgb(1,1,1)});
     receiptNumber(data.receipt,dy);drawQr(24.4+dy);

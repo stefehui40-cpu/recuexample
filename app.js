@@ -116,6 +116,6 @@ if('serviceWorker' in navigator){
     registration.update().catch(()=>{});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)registration.update().catch(()=>{});});
     return navigator.serviceWorker.ready;
-  }).then(()=>{$('offline').textContent='Disponible hors connexion · v14';}).catch(()=>{$('offline').textContent='Connexion requise · v14';});
+  }).then(()=>{$('offline').textContent='Disponible hors connexion · v15';}).catch(()=>{$('offline').textContent='Connexion requise · v15';});
 }
 updateSummary();

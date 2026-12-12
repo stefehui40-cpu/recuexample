@@ -1,6 +1,6 @@
 # Reçus · Gynécologie
 
-Application statique pour iPhone et navigateur. Le PDF est généré localement, en une page de 595 × 842 points, avec deux exemplaires et des tableaux de dimensions identiques. Aucune donnée saisie n’est envoyée à un serveur, stockée dans localStorage ou conservée dans un historique. Le PDF reste en mémoire jusqu’au départ de la page, à son effacement ou à son remplacement.
+Application statique pour iPhone et navigateur. Le PDF est généré localement, en une page de 595 × 842 points, avec deux exemplaires et des tableaux de dimensions identiques. Aucune donnée saisie n’est envoyée à un serveur ni stockée dans localStorage. Les trois derniers reçus, leurs données et leurs PDF restent uniquement en mémoire jusqu’à la fermeture de la page ; ils peuvent aussi être effacés un par un.
 
 ## Saisie
 
@@ -12,6 +12,8 @@ Application statique pour iPhone et navigateur. Le PDF est généré localement,
 Quantité = nombre de jours entre entrée et sortie. La sortie doit être strictement postérieure à l’entrée. CAT3 = 10 000 FCFA/jour, CAT2 = 20 000, CAT1 = 30 000. Total = durée × prix ; montant reçu = total ; monnaie = 0. Horodatage à la génération, fuseau Africa/Abidjan ; paiement 40 secondes avant émission. QR numérique contenant uniquement le numéro du reçu, zéros initiaux conservés. Âge 12–70, 0 mois et 0 jour fixes. F par défaut, choix F/M.
 
 La génération efface le formulaire uniquement après réussite. En cas d’erreur les valeurs restent disponibles. Les textes trop longs pour le modèle provoquent une erreur plutôt qu’un débordement.
+
+Après génération, les trois derniers reçus apparaissent sous forme de boutons. Toucher un bouton recharge les données du reçu dans le formulaire. Une nouvelle génération remplace ce reçu et le remet en tête de liste. Le quatrième nouveau reçu fait sortir le plus ancien de la session. L’actualisation ou la fermeture de la page efface cette liste temporaire.
 
 ## iPhone et hors connexion
 
